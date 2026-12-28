@@ -15,9 +15,12 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-void AddSC_instant_cast();
+// This is where scripts' loading functions should be declared:
+// void MyExampleScript()
 
+// The name of this function should match:
+// void Add${NameOfDirectory}Scripts()
 void AddCustomScripts()
 {
-    AddSC_instant_cast();
+    // MyExampleScript()
 }
