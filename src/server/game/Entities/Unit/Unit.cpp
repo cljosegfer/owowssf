@@ -2234,6 +2234,9 @@ uint32 Unit::CalcArmorReducedDamage(Unit const* attacker, Unit const* victim, co
     return uint32(std::ceil(std::max(damage * (1.0f - tmpvalue), 0.0f)));
 }
 
+// Custom: resistance at which players reach the 75% resist cap, at any level
+constexpr float PLAYER_RESISTANCE_CAP = 150.0f;
+
 float Unit::GetEffectiveResistChance(Unit const* owner, SpellSchoolMask schoolMask, Unit const* victim)
 {
     float victimResistance = static_cast<float>(victim->GetResistance(schoolMask));
@@ -2252,8 +2255,9 @@ float Unit::GetEffectiveResistChance(Unit const* owner, SpellSchoolMask schoolMa
     }
 
     victimResistance = std::max(victimResistance, 0.0f);
+    float levelResistance = 0.0f;
     if (owner)
-        victimResistance += std::max(static_cast<float>(victim->GetLevel() - owner->GetLevel()) * 5.0f, 0.0f);
+        levelResistance = std::max(static_cast<float>(victim->GetLevel() - owner->GetLevel()) * 5.0f, 0.0f);
 
     float level = static_cast<float>(victim->GetLevel());
     float resistanceConstant = 0.0f;
@@ -2264,6 +2268,17 @@ float Unit::GetEffectiveResistChance(Unit const* owner, SpellSchoolMask schoolMa
         resistanceConstant = 50.0f + (level - 20.0f) * 2.5f;
     else
         resistanceConstant = 50.0f;
+
+    // Custom: players use the same constant at every level. The level bonus is
+    // rescaled so that on its own it still resists as much as it normally does.
+    if (victim->IsPlayer())
+    {
+        float playerConstant = PLAYER_RESISTANCE_CAP / 3.0f;
+        levelResistance *= playerConstant / resistanceConstant;
+        resistanceConstant = playerConstant;
+    }
+
+    victimResistance += levelResistance;
 
     return std::min(victimResistance / (victimResistance + resistanceConstant), 0.75f);
 }
