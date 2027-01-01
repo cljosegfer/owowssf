@@ -322,6 +322,8 @@ Player::Player(WorldSession* session): Unit(), m_mover(this)
     for (uint8 i = 0; i < MAX_COMBAT_RATING; i++)
         m_baseRatingValue[i] = 0;
 
+    m_agilitySpellHastePct = 0.0f;
+
     m_baseSpellPower = 0;
     m_baseSpellDamage = 0;
     m_baseSpellHealing = 0;
@@ -2581,6 +2583,7 @@ void Player::InitStatsForLevel(bool reapplyMods)
 
     // set default cast time multiplier
     SetFloatValue(UNIT_MOD_CAST_SPEED, 1.0f);
+    m_agilitySpellHastePct = 0.0f;
 
     // reset size before reapply auras
     SetObjectScale(1.0f);

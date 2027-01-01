@@ -625,6 +625,9 @@ void Player::UpdateRating(CombatRating cr)
         if ((*i)->GetMiscValue() & (1 << cr))
             amount += int32(CalculatePct(GetStat(Stats((*i)->GetMiscValueB())),
                                          (*i)->GetAmount()));
+    // Custom: show the agility bonus in the character sheet
+    if (cr == CR_HASTE_SPELL)
+        amount += int32(GetStat(STAT_AGILITY) * AGILITY_SPELL_HASTE_RATING);
     if (amount < 0)
         amount = 0;
     SetUInt32Value(static_cast<uint16>(PLAYER_FIELD_COMBAT_RATING_1) + static_cast<uint16>(cr), uint32(amount));
@@ -684,7 +687,9 @@ void Player::UpdateRating(CombatRating cr)
         break;
     case CR_HASTE_MELEE: // Implemented in Player::ApplyRatingMod
     case CR_HASTE_RANGED:
-    case CR_HASTE_SPELL:
+        break;
+    case CR_HASTE_SPELL: // Gear part is implemented in Player::ApplyRatingMod
+        UpdateAgilitySpellHaste();
         break;
     case CR_WEAPON_SKILL_MAINHAND: // Implemented in
                                    // Unit::RollMeleeOutcomeAgainst

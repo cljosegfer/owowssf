@@ -1080,6 +1080,9 @@ struct PendingSpellCastRequest
         : spellId(spellId), category(category), requestPacket(std::move(packet)), isItem(item) , cancelInProgress(cancel) {}
 };
 
+// Custom: spell haste rating granted by each point of agility
+constexpr float AGILITY_SPELL_HASTE_RATING = 0.2f;
+
 class Player : public Unit, public GridObject<Player>
 {
     friend class WorldSession;
@@ -2000,6 +2003,7 @@ public:
     void UpdateSpellHitChances();
 
     void UpdateAllSpellCritChances();
+    void UpdateAgilitySpellHaste();
     void UpdateSpellCritChance(uint32 school);
     void UpdateArmorPenetration(int32 amount);
     void UpdateExpertise(WeaponAttackType attType);
@@ -2865,6 +2869,7 @@ protected:
     float m_auraBaseFlatMod[BASEMOD_END];
     float m_auraBasePctMod[BASEMOD_END];
     int32 m_baseRatingValue[MAX_COMBAT_RATING];
+    float m_agilitySpellHastePct; // currently applied to cast speed
     uint32 m_baseSpellPower;
     uint32 m_baseSpellDamage;
     uint32 m_baseSpellHealing;

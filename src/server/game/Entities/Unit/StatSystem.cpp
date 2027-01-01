@@ -114,6 +114,7 @@ bool Player::UpdateStats(Stats stat)
             UpdateAllCritPercentages();
             UpdateDodgePercentage();
             UpdateAllSpellCritChances();
+            UpdateRating(CR_HASTE_SPELL);
             break;
         case STAT_STAMINA:
             UpdateMaxHealth();
@@ -891,6 +892,21 @@ void Player::UpdateAllSpellCritChances()
 {
     for (int i = SPELL_SCHOOL_NORMAL; i < MAX_SPELL_SCHOOL; ++i)
         UpdateSpellCritChance(i);
+}
+
+// Custom: each point of agility counts as 0.2 spell haste rating.
+// The applied percentage is stored, not the rating, so that it can be
+// removed exactly even if the level (and rating conversion) has changed.
+void Player::UpdateAgilitySpellHaste()
+{
+    int32 rating = int32(GetStat(STAT_AGILITY) * AGILITY_SPELL_HASTE_RATING);
+    float pct = std::max(rating, 0) * GetRatingMultiplier(CR_HASTE_SPELL);
+    if (pct == m_agilitySpellHastePct)
+        return;
+
+    ApplyCastTimePercentMod(m_agilitySpellHastePct, false);
+    ApplyCastTimePercentMod(pct, true);
+    m_agilitySpellHastePct = pct;
 }
 
 void Player::UpdateExpertise(WeaponAttackType attack)
