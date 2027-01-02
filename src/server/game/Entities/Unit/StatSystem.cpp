@@ -108,6 +108,7 @@ bool Player::UpdateStats(Stats stat)
     {
         case STAT_STRENGTH:
             UpdateShieldBlockValue();
+            UpdateDefenseBonusesMod();
             break;
         case STAT_AGILITY:
             UpdateArmor();
@@ -763,7 +764,7 @@ void Player::UpdateParryPercentage()
         0.0f,           // Priest
         47.003525f,     // DK
         145.560408f,    // Shaman
-        0.0f,           // Mage
+        145.560408f,    // Mage (custom, stock is 0)
         0.0f,           // Warlock
         0.0f,           // ??
         0.0f            // Druid

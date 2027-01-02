@@ -5193,7 +5193,13 @@ float Player::GetRatingMultiplier(CombatRating cr) const
 
 float Player::GetRatingBonusValue(CombatRating cr) const
 {
-    return float(GetUInt32Value(static_cast<uint16>(PLAYER_FIELD_COMBAT_RATING_1) + cr)) * GetRatingMultiplier(cr);
+    float bonus = float(GetUInt32Value(static_cast<uint16>(PLAYER_FIELD_COMBAT_RATING_1) + cr)) * GetRatingMultiplier(cr);
+
+    // Custom: strength counts as extra defense skill
+    if (cr == CR_DEFENSE_SKILL)
+        bonus += GetStat(STAT_STRENGTH) * STRENGTH_DEFENSE_SKILL;
+
+    return bonus;
 }
 
 float Player::GetExpertiseDodgeOrParryReduction(WeaponAttackType attType) const

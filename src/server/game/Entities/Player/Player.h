@@ -1083,6 +1083,9 @@ struct PendingSpellCastRequest
 // Custom: spell haste rating granted by each point of agility
 constexpr float AGILITY_SPELL_HASTE_RATING = 0.2f;
 
+// Custom: defense skill granted by each point of strength
+constexpr float STRENGTH_DEFENSE_SKILL = 1.0f;
+
 class Player : public Unit, public GridObject<Player>
 {
     friend class WorldSession;
